@@ -1,0 +1,25 @@
+name: Build Hindi Streaming Translator
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cek versi Swift
+        run: swift --version
+
+      - name: Build Release
+        run: swift build -c release
+
+      - name: Upload hasil build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HindiStreamingTranslator-macOS
+          path: .build/release/HindiStreamingTranslator
